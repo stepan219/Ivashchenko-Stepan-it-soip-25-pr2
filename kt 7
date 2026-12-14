@@ -1,0 +1,98 @@
+using System;
+using System.Collections.Generic;
+
+namespace Ivaschenko
+{
+    internal class Program
+    {
+        public interface IDrivable
+        {
+            void Drive();
+        }
+        public abstract class Vehicle
+        {
+            protected string brand;
+            protected string model;
+            protected int year;
+            public string Brand { get => brand; set => brand = value; }
+            public string Model { get => model; set => model = value; }
+            public int Year { get => year; set => year = value; }
+            protected Vehicle(string brand, string model, int year)
+            {
+                this.brand = brand;
+                this.model = model;
+                this.year = year;
+            }
+            public abstract void StartEngine();
+            public virtual string GetInfo()
+            {
+                return $"{Brand} {Model} ({Year} г.в.)";
+            }
+        }
+        public class Car : Vehicle, IDrivable
+        {
+            private int numberOfDoors;
+            public int NumberOfDoors { get => numberOfDoors; set => numberOfDoors = value; }
+            public Car(string brand, string model, int year, int numberOfDoors)
+                : base(brand, model, year)
+            {
+                this.numberOfDoors = numberOfDoors;
+            }
+            public override void StartEngine()
+            {
+                Console.WriteLine($"Двигатель автомобиля {Brand} {Model} заведён.");
+            }
+            public override string GetInfo()
+            {
+                return $"Автомобиль: {base.GetInfo()}, дверей: {NumberOfDoors}";
+            }
+            public void Drive()
+            {
+                Console.WriteLine($"Автомобиль {Brand} {Model} едет.");
+            }
+        }
+        public class Motorcycle : Vehicle, IDrivable
+        {
+            private bool hasSidecar;
+            public bool HasSidecar { get => hasSidecar; set => hasSidecar = value; }
+
+            public Motorcycle(string brand, string model, int year, bool hasSidecar)
+                : base(brand, model, year)
+            {
+                this.hasSidecar = hasSidecar;
+            }
+            public override void StartEngine()
+            {
+                Console.WriteLine($"Двигатель мотоцикла {Brand} {Model} заведён.");
+            }
+            public override string GetInfo()
+            {
+                return $"Мотоцикл: {base.GetInfo()}, наличие коляски: {HasSidecar}";
+            }
+            public void Drive()
+            {
+                Console.WriteLine($"Мотоцикл {Brand} {Model} едет.");
+            }
+        }
+        static void Main(string[] args)
+        {
+            List<Vehicle> vehicles = new List<Vehicle>
+            {
+                new Car("Toyota", "Camry", 2022, 4),
+                new Motorcycle("Урал", "едит", 2021, true)
+            };
+            foreach (Vehicle v in vehicles)
+            {
+                Console.WriteLine(v.GetInfo());
+                v.StartEngine();
+                IDrivable drivable = v as IDrivable;
+                if (drivable != null)
+                {
+                    drivable.Drive();
+                }
+                Console.WriteLine();
+            }
+            Console.ReadLine();
+        }
+    }
+}
